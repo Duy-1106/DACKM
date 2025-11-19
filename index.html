@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>WebGIS ngập lụt Vĩnh Long (2022–2024)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Chart.js để vẽ biểu đồ -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Bên trái: bản đồ -->
+    <div id="map"></div>
+
+    <!-- Bên phải: panel điều khiển + bảng dữ liệu -->
+    <div id="sidebar">
+      <h2>WebGIS ngập lụt Vĩnh Long (2022–2024)</h2>
+
+      <div class="control-group">
+        <label for="yearSelect">Chọn năm:</label>
+        <select id="yearSelect">
+          <option value="all">Tất cả</option>
+          <option value="2022">Năm 2022</option>
+          <option value="2023">Năm 2023</option>
+          <option value="2024">Năm 2024</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="monthSelect">Chọn tháng:</label>
+        <select id="monthSelect">
+          <option value="0">0 - Cả năm</option>
+          <option value="1">Tháng 1</option>
+          <option value="2">Tháng 2</option>
+          <option value="3">Tháng 3</option>
+          <option value="4">Tháng 4</option>
+          <option value="5">Tháng 5</option>
+          <option value="6">Tháng 6</option>
+          <option value="7">Tháng 7</option>
+          <option value="8">Tháng 8</option>
+          <option value="9">Tháng 9</option>
+          <option value="10">Tháng 10</option>
+          <option value="11">Tháng 11</option>
+          <option value="12">Tháng 12</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="ndwiSlider">Ngưỡng NDWI (lọc theo NDWI trung bình đa giác):</label>
+        <input type="range" id="ndwiSlider" min="0" max="1" step="0.05" value="0.3" />
+        <div class="slider-value">
+          Ngưỡng hiện tại: <span id="ndwiValue">0.30</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label><input type="checkbox" id="showProvince" checked /> Hiển thị ranh giới tỉnh</label><br />
+        <label><input type="checkbox" id="showDistricts" checked /> Hiển thị ranh giới huyện</label><br />
+        <label><input type="checkbox" id="showFlood" checked /> Hiển thị vùng ngập</label>
+      </div>
+
+      <h3>Biểu đồ diện tích ngập</h3>
+      <canvas id="floodChart"></canvas>
+
+      <h3>Bảng dữ liệu vùng ngập (top 100 bản ghi lọc theo năm/tháng/NDWI)</h3>
+      <div id="tableContainer">
+        <table id="statsTable">
+          <thead>
+            <tr>
+              <th>Năm</th>
+              <th>Tháng</th>
+              <th>Huyện</th>
+              <th>Diện tích (ha)</th>
+              <th>NDWI TB</th>
+              <th>Mức độ</th>
+            </tr>
+          </thead>
+          <tbody id="statsBody">
+            <!-- JS sẽ đổ dữ liệu vào đây -->
+          </tbody>
+        </table>
+      </div>
+
+      <div id="info">
+        <h3>Thông tin khi bấm vào đa giác</h3>
+        <p id="infoContent">Bấm vào vùng ngập trên bản đồ để xem chi tiết.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <script src="main.js"></script>
+</body>
+</html>
